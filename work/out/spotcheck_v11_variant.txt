@@ -1,0 +1,15 @@
+trade #1 LONG entry=4087.42 atr=7.7200 (0.1889%)
+  SL = 4087.42 - 3.0*7.7200 = 4064.26 (csv 4064.26) OK
+  TP = 4087.42 + 3.0*7.7200 = 4110.58 (csv 4110.58) OK
+  entry bar 2434 -> exit 2495 (61 bars) first touch TP @ 4110.58 (csv 2026-11-09T01:42:00.000Z 4110.58) OK
+  R gross = +1.000 (csv +1.000)
+trade #2 LONG entry=4110.94 atr=7.9300 (0.1929%)
+  SL = 4110.94 - 3.0*7.9300 = 4087.15 (csv 4087.15) OK
+  TP = 4110.94 + 3.0*7.9300 = 4134.73 (csv 4134.73) OK
+  entry bar 2626 -> exit 2838 (212 bars) first touch SL @ 4087.15 (csv 2026-11-09T07:25:00.000Z 4087.15) OK
+  R gross = -1.000 (csv -1.000)
+trade #3 LONG entry=4110.01 atr=6.7500 (0.1642%)
+  SL = 4110.01 - 3.0*6.7500 = 4089.76 (csv 4089.76) OK
+  TP = 4110.01 + 3.0*6.7500 = 4130.26 (csv 4130.26) OK
+  entry bar 3582 -> exit 3822 (240 bars) first touch TIME @ 4121.45 (csv 2026-11-09T23:49:00.000Z 4121.45) OK
+  R gross = +0.565 (csv +0.565)

@@ -1,0 +1,51 @@
+{
+ "OOS": {
+  "trades": 77,
+  "netWin": 40.26,
+  "netR": -11.944,
+  "pf": 0.463,
+  "exp": -0.1551,
+  "dd": -13.81,
+  "avgBars": 83.2,
+  "partialPct": 28.6,
+  "slPct": 3.9,
+  "trailPct": 27.3,
+  "timeoutPct": 68.8,
+  "avgWin": 0.333,
+  "avgLoss": -0.484,
+  "ignoredWhileOpen": 222,
+  "unresolved": 0
+ },
+ "IS": {
+  "trades": 163,
+  "netWin": 39.88,
+  "netR": -25.154,
+  "pf": 0.49,
+  "exp": -0.1543,
+  "dd": -27.22,
+  "avgBars": 71.8,
+  "partialPct": 25.8,
+  "slPct": 8.6,
+  "trailPct": 25.8,
+  "timeoutPct": 65.6,
+  "avgWin": 0.372,
+  "avgLoss": -0.503,
+  "ignoredWhileOpen": 475,
+  "unresolved": 14
+ },
+ "COMBINED": {
+  "trades": 240,
+  "netWin": 40.0,
+  "netR": -37.098,
+  "pf": 0.482,
+  "exp": -0.1546,
+  "dd": -37.605,
+  "avgBars": 75.5,
+  "partialPct": 26.7,
+  "slPct": 7.1,
+  "trailPct": 26.2,
+  "timeoutPct": 66.7,
+  "avgWin": 0.359,
+  "avgLoss": -0.497
+ }
+}

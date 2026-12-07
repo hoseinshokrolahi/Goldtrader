@@ -1,0 +1,102 @@
+{
+ "frozen": {
+  "donchian": 24,
+  "ema4h": 50,
+  "use_4h": true,
+  "stop_atr": 2.5,
+  "trail_atr": 3.0,
+  "max_hold_h": 168,
+  "maker": false,
+  "min_atr_pct": 0.2
+ },
+ "validation": {
+  "trades": 8,
+  "grossWin": 50.0,
+  "netWin": 50.0,
+  "netR": 4.46,
+  "pf": 2.267,
+  "exp": 0.557,
+  "dd": -2.53,
+  "avgHours": 33.6,
+  "exits": {
+   "TRAIL": 8
+  },
+  "seWin": 17.68
+ },
+ "heldout": {
+  "trades": 18,
+  "grossWin": 38.9,
+  "netWin": 33.3,
+  "netR": 1.64,
+  "pf": 1.198,
+  "exp": 0.091,
+  "dd": -5.7,
+  "avgHours": 10.8,
+  "exits": {
+   "TRAIL": 17,
+   "STOP": 1
+  },
+  "seWin": 11.11
+ },
+ "combined": {
+  "trades": 26,
+  "grossWin": 42.3,
+  "netWin": 38.5,
+  "netR": 6.1,
+  "pf": 1.516,
+  "exp": 0.234,
+  "dd": -5.7,
+  "avgHours": 17.8,
+  "exits": {
+   "TRAIL": 25,
+   "STOP": 1
+  },
+  "seWin": 9.54
+ },
+ "maker": {
+  "validation": {
+   "trades": 12,
+   "grossWin": 33.3,
+   "netWin": 33.3,
+   "netR": 1.27,
+   "pf": 1.192,
+   "exp": 0.106,
+   "dd": -4.7,
+   "avgHours": 24.8,
+   "exits": {
+    "TRAIL": 12
+   },
+   "seWin": 13.61
+  },
+  "heldout": {
+   "trades": 17,
+   "grossWin": 35.3,
+   "netWin": 35.3,
+   "netR": 2.81,
+   "pf": 1.387,
+   "exp": 0.165,
+   "dd": -4.64,
+   "avgHours": 14.5,
+   "exits": {
+    "TRAIL": 16,
+    "STOP": 1
+   },
+   "seWin": 11.59
+  },
+  "combined": {
+   "trades": 30,
+   "grossWin": 33.3,
+   "netWin": 33.3,
+   "netR": 2.94,
+   "pf": 1.195,
+   "exp": 0.098,
+   "dd": -4.7,
+   "avgHours": 19.2,
+   "exits": {
+    "TRAIL": 29,
+    "STOP": 1
+   },
+   "seWin": 8.61
+  }
+ }
+}

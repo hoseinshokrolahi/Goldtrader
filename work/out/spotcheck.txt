@@ -1,0 +1,18 @@
+trade #8 SHORT entry=4058.47 atr=0.7100
+  SL = 4058.47 + 1.5*0.7100 = 4059.53   (csv 4059.54)  OK
+  TP = 4058.47 - 3.0*0.7100 = 4056.34   (csv 4056.33)  OK
+  bar index entry 1753 -> exit 1795 (held 42 bars, csv 42)
+  first touch: TP at 2026-11-08 14:01:00+00:00 price 4056.33 (csv 2026-11-08T14:02:00.000Z 4056.33)  OK
+  R gross = (4056.33 - 4058.47)/1.0700 = +2.000 (csv +2.000)
+trade #3 SHORT entry=4057.73 atr=1.2800
+  SL = 4057.73 + 1.5*1.2800 = 4059.65   (csv 4059.65)  OK
+  TP = 4057.73 - 3.0*1.2800 = 4053.89   (csv 4053.90)  OK
+  bar index entry 1246 -> exit 1291 (held 45 bars, csv 45)
+  first touch: SL at 2026-11-08 05:37:00+00:00 price 4059.65 (csv 2026-11-08T05:38:00.000Z 4059.65)  OK
+  R gross = (4059.65 - 4057.73)/1.9200 = -1.000 (csv -1.000)
+trade #1 SHORT entry=4062.56 atr=0.9000
+  SL = 4062.56 + 1.5*0.9000 = 4063.91   (csv 4063.90)  OK
+  TP = 4062.56 - 3.0*0.9000 = 4059.86   (csv 4059.87)  OK
+  bar index entry 1066 -> exit 1126 (held 60 bars, csv 60)
+  first touch: TIME at 2026-11-08 02:52:00+00:00 price 4062.95 (csv 2026-11-08T02:53:00.000Z 4062.95)  OK
+  R gross = (4062.95 - 4062.56)/1.3400 = -0.291 (csv -0.291)

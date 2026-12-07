@@ -1,0 +1,8 @@
+trade 2026-11-09 21:00:00+00:00 LONG entry=4123.04 atr=13.4006 stopPct=0.813%
+  initial stop = 4123.04 - 2.5*13.4006 = 4089.52 (csv 4089.54) OK
+  trail = best(4127.99) - 3.0*ATR = 4089.52; exit bar 51894 @ 4089.52 vs csv 2026-11-10 09:00:00+00:00 4089.54 OK
+  R gross -1.000 · cost 0.148 · R net -1.148
+trade 2026-12-04 22:00:00+00:00 LONG entry=3781.66 atr=21.2174 stopPct=1.403%
+  initial stop = 3781.66 - 2.5*21.2174 = 3728.60 (csv 3728.62) OK
+  trail = best(3781.66) - 3.0*ATR = 3728.60; exit bar 87296 @ 3728.60 vs csv 2026-12-04 23:02:00+00:00 3728.62 OK
+  R gross -1.000 · cost 0.086 · R net -1.086

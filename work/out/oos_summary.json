@@ -1,0 +1,43 @@
+{
+ "oos": {
+  "trades": 63,
+  "winRate": 36.51,
+  "totalR": -10.45,
+  "profitFactor": 0.533,
+  "expectancy": -0.1659,
+  "maxDD": -13.531,
+  "grossWin": 44.44,
+  "exits": {
+   "TP": 1,
+   "SL": 5,
+   "TIME": 57
+  },
+  "gate": 13.65,
+  "se": 6.07
+ },
+ "is": {
+  "trades": 128,
+  "winRate": 40.63,
+  "totalR": -12.005,
+  "profitFactor": 0.723,
+  "expectancy": -0.0938,
+  "maxDD": -16.212,
+  "grossWin": 57.03,
+  "exits": {
+   "TP": 4,
+   "SL": 17,
+   "TIME": 107
+  }
+ },
+ "combined": {
+  "window": "combined",
+  "trades": 191,
+  "grossWin": null,
+  "netWin": 39.27,
+  "totalR": -22.455,
+  "pf": 0.658,
+  "exp": -0.1176,
+  "dd": -22.455,
+  "exits": "5/22/164"
+ }
+}

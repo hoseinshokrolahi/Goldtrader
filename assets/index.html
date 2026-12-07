@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>GoldDesk 2.0 — XAUTUSDT</title>
+<style>
+  :root{--bg:#0a0e13;--panel:#121821;--panel2:#161e28;--line:#233040;--txt:#e8eef6;
+    --dim:#8c9aad;--dim2:#5f6d80;--gold:#d9b45b;--gold2:#f0cf82;
+    --long:#22c55e;--short:#ef4444;--neutral:#8b98a8;--radius:16px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif}
+  body{padding:14px 14px calc(104px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;
+    background:radial-gradient(120% 60% at 50% -10%,#16202c 0%,#0a0e13 55%)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  h1{font-size:16px;margin:0;font-weight:700}
+  .sub{font-size:11px;color:var(--dim);margin-top:3px}
+  .badge{font-size:10.5px;padding:4px 8px;border-radius:99px;background:#1b2635;color:var(--dim);
+    border:1px solid var(--line);white-space:nowrap}
+  .badge.live{color:#8fe3b0;border-color:#1f4d38;background:#0f2419}
+  .badge.err{color:#ffb4a8;border-color:#5a2a25;background:#2a1512}
+  .card{background:linear-gradient(180deg,#141b25,#10161e);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px;margin-top:12px;box-shadow:0 6px 22px rgba(0,0,0,.25)}
+  .ttl{font-size:12.5px;font-weight:700}
+  .price{font-size:32px;font-weight:800;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .price small{font-size:13px;color:var(--dim);margin-inline-start:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .kpi{background:#0d131a;border:1px solid #202b39;border-radius:11px;padding:8px 9px}
+  .kpi .k{font-size:9.5px;color:var(--dim)} .kpi .v{font-size:14px;font-weight:700;margin-top:2px;
+    direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .chip{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;border:1px solid #2a3a4d;
+    color:#a8b6c8;background:#141d29}
+  .chip.up{color:#5ee79a;border-color:#1f5a3c} .chip.down{color:#ff8b80;border-color:#5e2a2a}
+  .verdict{margin-top:12px;border-radius:var(--radius);padding:15px;border:1px solid}
+  .verdict.pos.long{border-color:#1f6b45;background:linear-gradient(180deg,#0f2a1d,#0c1e16)}
+  .verdict.pos.short{border-color:#6b2b28;background:linear-gradient(180deg,#2a1413,#1e100f)}
+  .verdict.flat{border-color:#3a4353;background:linear-gradient(180deg,#151b24,#11161d)}
+  .vdirection{font-size:24px;font-weight:800;margin-top:2px}
+  .pos.long .vdirection{color:#5ee79a} .pos.short .vdirection{color:#ff8b80}
+  .flat .vdirection{color:#c3ccd8;font-size:18px}
+  .why{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.85}
+  .tabs{display:flex;gap:6px;margin-top:12px}
+  .tab{flex:1;text-align:center;font-size:11.5px;padding:8px;border-radius:10px;border:1px solid #24303f;
+    background:#121a24;color:var(--dim)}
+  .tab.on{background:#1b2a1f;border-color:#2f6b47;color:#bfe9d2}
+  canvas{width:100%;display:block;border-radius:10px;background:#0b1017}
+  .tip{position:absolute;display:none;z-index:5;min-width:150px;background:#0e1620;border:1px solid #2b3a4c;
+    border-radius:11px;padding:8px 10px;font-size:10.5px;line-height:1.7;box-shadow:0 8px 24px rgba(0,0,0,.5);
+    pointer-events:none}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:9.5px;color:var(--dim);margin-top:7px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:3px;vertical-align:middle}
+  .agents{margin-top:6px}
+  .agent{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #1a222d}
+  .agent:last-child{border-bottom:0}
+  .dot{width:7px;height:7px;border-radius:99px;margin-top:6px;flex:0 0 auto;background:var(--neutral)}
+  .dot.bullish{background:var(--long)} .dot.bearish{background:var(--short)}
+  .aname{font-size:11.5px;font-weight:700;display:flex;gap:6px;align-items:center}
+  .aname span{font-size:9.5px;font-weight:500;color:var(--dim)}
+  .ar{font-size:10.5px;color:var(--dim);line-height:1.7;margin-top:2px}
+  .pill{font-size:9px;padding:1px 6px;border-radius:99px;background:#1c2634;color:#a8b6c8}
+  .foot{position:fixed;bottom:0;left:0;right:0;background:rgba(10,14,19,.94);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
+  .footin{max-width:520px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;border:0;border-radius:13px;padding:13px;font-size:13.5px;font-weight:700;font-family:inherit;
+    background:linear-gradient(135deg,#d9b45b,#b8912f);color:#161006}
+  .btn.ghost{flex:0 0 auto;background:#182130;color:var(--txt);border:1px solid var(--line);padding:13px 14px}
+  .nextrun{font-size:10px;color:var(--dim);text-align:center;margin-top:4px}
+  .nextrun b{color:var(--gold2)}
+  .sheet{position:fixed;inset:0;background:rgba(4,7,10,.72);z-index:40;display:none;align-items:flex-end}
+  .sheet.open{display:flex}
+  .sheetin{width:100%;max-width:520px;background:#0f151d;border-top-left-radius:22px;border-top-right-radius:22px;
+    border:1px solid var(--line);padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+  .setrow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #1a222d;font-size:12px}
+  .setrow .l{color:var(--dim)} .setrow .r{font-weight:600;text-align:left;direction:ltr}
+  .note{font-size:11px;color:var(--dim2);line-height:1.9;margin-top:10px;background:#0c1218;
+    border:1px solid #1b2431;border-radius:12px;padding:11px}
+  .warn{color:#d9c48c;border-color:#3a2f18;background:#191408}
+  .jsum{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+  .jsum .kpi .v{font-size:14px}
+  .cmp{margin-top:10px;border:1px solid #24303f;border-radius:11px;padding:9px 10px;background:#0d131a;font-size:10.5px;color:var(--dim);line-height:1.9}
+  .cmp b{color:var(--txt)} .cmp .pos{color:#5ee79a} .cmp .neg{color:#ff8b80}
+  .jrow{display:grid;grid-template-columns:1.15fr .75fr .85fr .85fr .7fr;gap:6px;padding:9px 2px;
+    border-bottom:1px solid #1a222d;font-size:10.5px;align-items:center;cursor:pointer}
+  .jrow.head{color:var(--dim2);font-size:9.5px;border-bottom:1px solid #233040;cursor:default}
+  .jrow .dt{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;color:#b9c6d6}
+  .jrow .r{direction:ltr;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  .badge-s{font-size:9px;padding:1px 6px;border-radius:99px;border:1px solid #2a3a4d;color:#a8b6c8}
+  .dirL{color:#5ee79a;border-color:#1f5a3c} .dirS{color:#ff8b80;border-color:#5e2a2a}
+  .jdetail{background:#0c1218;border:1px solid #1b2431;border-radius:10px;padding:9px 10px;margin:2px 0 8px;
+    font-size:10px;color:var(--dim);line-height:1.9;direction:ltr;text-align:left}
+  .gaprow{border:1px dashed #6b5320;background:#191408;color:#d9c48c;border-radius:10px;
+    padding:8px 10px;font-size:10px;margin:6px 0}
+  .jbtn{display:flex;gap:8px;margin-top:10px}
+  .jbtn button{flex:1;border-radius:11px;padding:10px;font-size:11.5px;font-family:inherit;font-weight:700;
+    border:1px solid #2b3a4c;background:#182130;color:var(--txt)}
+  .jbtn button.primary{background:linear-gradient(135deg,#d9b45b,#b8912f);color:#161006;border:0}
+</style>
+</head>
+<body>
+
+<div class="row">
+  <div>
+    <h1>GoldDesk 2.0 · <span style="color:var(--gold2)">XAUTUSDT</span></h1>
+    <div class="sub" id="subline">۱h تصمیم · ۴h رژیم · در حال دریافت داده…</div>
+  </div>
+  <div class="badge" id="srcBadge">—</div>
+</div>
+
+<!-- price + context -->
+<div class="card">
+  <div class="row">
+    <div>
+      <div class="price" id="price">—<small>USDT</small></div>
+      <div class="sub" id="barInfo">کندل ۱h: —</div>
+    </div>
+    <div style="text-align:left">
+      <div class="chip" id="regimeChip">رژیم ۴h: —</div>
+      <div class="sub" id="boxInfo" style="direction:ltr">—</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="kpi"><div class="k">ATR ۱h</div><div class="v" id="kAtr">—</div></div>
+    <div class="kpi"><div class="k">فاصله استاپ</div><div class="v" id="kStop">—</div></div>
+    <div class="kpi"><div class="k">قاعده هزینه</div><div class="v" id="kCost">—</div></div>
+  </div>
+</div>
+
+<!-- signal -->
+<div id="verdict"></div>
+
+<!-- chart -->
+<div class="card">
+  <div class="row">
+    <div class="ttl">نمودار</div>
+    <div class="sub" id="chartMeta">—</div>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="tab1h" onclick="setTab('1h')">۳ روز · کندل ۱ ساعته</div>
+    <div class="tab" id="tab1m" onclick="setTab('1m')">۳ ساعت · کندل ۱ دقیقه</div>
+    <div class="tab" id="tabJ" onclick="setTab('journal')">ژورنال</div>
+  </div>
+  <div style="position:relative;margin-top:8px">
+    <canvas id="chart" height="230"></canvas>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:#3ddc84"></i>ورود خرید</span>
+    <span><i style="background:#ff6b60"></i>ورود فروش</span>
+    <span><i style="background:#f0cf82"></i>خروج</span>
+    <span><i style="background:#7fb7ff"></i>استاپ/تریل فعال</span>
+    <span style="color:var(--dim2)">برای جزئیات، نشانگر را لمس کنید</span>
+  </div>
+</div>
+
+<!-- journal -->
+<div class="card" id="journalCard" style="display:none">
+  <div class="row">
+    <div class="ttl">ژورنال سیگنال</div>
+    <div class="sub" id="jMeta">—</div>
+  </div>
+
+  <div class="jsum">
+    <div class="kpi"><div class="k">معاملات بسته</div><div class="v" id="jClosed">۰</div></div>
+    <div class="kpi"><div class="k">نرخ برد زنده</div><div class="v" id="jWin">—</div></div>
+    <div class="kpi"><div class="k">مجموع R</div><div class="v" id="jR">—</div></div>
+    <div class="kpi"><div class="k">میانگین R</div><div class="v" id="jAvg">—</div></div>
+  </div>
+
+  <div class="cmp" id="jCompare">—</div>
+
+  <div class="jbtn">
+    <button class="primary" onclick="exportCsv()">اشتراک‌گذاری CSV</button>
+    <button onclick="copyCsv()">کپی به کلیپ‌بورد</button>
+  </div>
+
+  <div class="sub" style="margin-top:10px;line-height:1.9">
+    ژورنال فقط چیزهایی را می‌بیند که گوشی بیدار بوده؛ شکاف‌ها با نشانگر «پوشش ازدست‌رفته» مشخص می‌شوند.
+    حداکثر ۵۰۰ ردیف نگه داشته می‌شود و قدیمی‌ترها حذف می‌شوند.
+  </div>
+
+  <div id="jList" style="margin-top:10px"></div>
+</div>
+
+<!-- agents (advisory) -->
+<div class="card">
+  <div class="row" style="margin-bottom:4px">
+    <div class="ttl">شش عامل — فقط مشورتی</div>
+    <div class="sub">تریگر: شکست دانچیان</div>
+  </div>
+  <div class="why" style="margin-top:0">
+    ورود را <b>ساختار</b> تعیین می‌کند (شکست ۲۴ کندل ۱ ساعته در جهت روند ۴ ساعته)؛
+    شش عامل فقط زمینه‌اند و هیچ ورودی را مسدود نمی‌کنند.
+  </div>
+  <div class="agents" id="agents"><div class="sub">در انتظار داده…</div></div>
+</div>
+
+<div class="card">
+  <div class="row"><div class="ttl">منبع داده</div><div class="badge" id="srcBadge2">—</div></div>
+  <div class="sub" id="srclist" style="direction:ltr;text-align:left;margin-top:6px">—</div>
+  <div class="note warn" id="disclaimer">
+    نتیجهٔ بک‌تست روی ۳۰ روز و ۱۸ معامله است، نه تضمین. سود در ۳ معامله متمرکز بود و فقط از سمت فروش آمد.
+    این ابزار توصیهٔ مالی نیست.
+  </div>
+  <div class="note">
+    داده: XAUTUSDT از صرافی عمومی (بدون کلید). تصمیم فقط روی کندل‌های <b>بستهٔ ۱ ساعته</b> گرفته می‌شود؛
+    فیلتر رژیم EMA50 روی ۴ ساعت است. چارت ۱ دقیقه‌ای فقط برای نمایش است.
+  </div>
+</div>
+
+<div class="foot">
+  <div class="footin">
+    <button class="btn" id="runBtn" onclick="runNow()">اجرای دستی تحلیل</button>
+    <button class="btn ghost" onclick="openSettings()">تنظیمات</button>
+  </div>
+  <div class="nextrun" id="nextrun">زمان‌بندی: —</div>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSettings()">
+  <div class="sheetin">
+    <div class="row"><h2 style="font-size:15px;margin:0">تنظیمات</h2>
+      <button class="btn ghost" style="flex:0 0 auto;padding:7px 12px" onclick="closeSettings()">بستن</button></div>
+    <div class="setrow" style="margin-top:10px"><div class="l">نسخه</div><div class="r" id="setVer">—</div></div>
+    <div class="setrow"><div class="l">ساختار</div><div class="r">1h Donchian24 + 4h EMA50</div></div>
+    <div class="setrow"><div class="l">استاپ / تریل</div><div class="r">2.5×ATR / 3.0×ATR</div></div>
+    <div class="setrow"><div class="l">سقف نگه‌داری</div><div class="r">۷ روز</div></div>
+    <div class="setrow"><div class="l">دوره بررسی</div><div class="r">هر ۱۵ دقیقه</div></div>
+    <div class="setrow"><div class="l">اجرای بعدی</div><div class="r" id="setNext">—</div></div>
+    <div class="setrow"><div class="l">آخرین اجرا</div><div class="r" id="setLast">—</div></div>
+    <div class="setrow"><div class="l">اعلان</div><div class="r" id="setNotif">—</div></div>
+    <div class="setrow"><div class="l">آلارم دقیق</div><div class="r" id="setExact">—</div></div>
+    <div class="setrow"><div class="l">منبع فعال</div><div class="r" id="setSrc">—</div></div>
+    <div class="note">
+      هر ۱۵ دقیقه بیدار می‌شود، اما استراتژی فقط روی <b>کندل بستهٔ ۱ ساعته</b> عمل می‌کند؛
+      پس بیشتر بیدارشدن‌ها هیچ کاری نمی‌کنند (no-op). اعلان فقط در سه حالت می‌آید:
+      سیگنال تازه، تغییر جهت، یا باطل‌شدن سیگنال فعال (برخورد استاپ/تریل یا سقف ۷ روز).
+    </div>
+    <div class="note warn">
+      نتیجهٔ ۳۰ روز و ۱۸ معامله است، نه تضمین؛ سود متمرکز در ۳ معامله و فقط شورت‌ها بود.
+      Doze اندروید می‌تواند اجرای ۱۵ دقیقه‌ای را عقب بیندازد. توصیهٔ مالی نیست.
+    </div>
+  </div>
+</div>
+
+<script src="engine_htf.js"></script>
+<script src="journal.js"></script>
+<script src="feed.js"></script>
+<script>
+var JOURNAL = null;
+var STATE = { data:null, st:null, res:null, lastRun:null, error:null, tab:"1h",
+              attempts:[], source:null, fired:[], hits:[] };
+var LEGACY = false;   // old 1m engine (engine.js) kept but not used by this screen
+
+function fa(n){var m={"0":"۰","1":"۱","2":"۲","3":"۳","4":"۴","5":"۵","6":"۶","7":"۷","8":"۸","9":"۹"};
+  return String(n).replace(/[0-9]/g,function(d){return m[d]})}
+function money(x,d){return (x==null||isNaN(x))?"—":Number(x).toLocaleString("en-US",
+  {minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d})}
+function timeFa(ts){if(!ts)return"—";var d=new Date(ts);
+  try{return new Intl.DateTimeFormat("fa-IR",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Tehran"}).format(d)}
+  catch(e){return d.toISOString().slice(11,16)}}
+function dateFa(ts){if(!ts)return"—";var d=new Date(ts);
+  try{return new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(d)}
+  catch(e){return d.toISOString().slice(0,16)}}
+
+function render(){
+  var st=STATE.st, err=STATE.error;
+  document.getElementById("lastUpd");
+  document.getElementById("srclist").innerHTML=(STATE.attempts||[]).map(function(a){
+    return (a.ok?"✓ ":"✕ ")+a.source+" / "+a.symbol+(a.why?" — "+a.why:"");}).join("<br>")||"—";
+  var b1=document.getElementById("srcBadge"), b2=document.getElementById("srcBadge2");
+  if(err){b1.className="badge err";b1.textContent="داده در دسترس نیست";
+    b2.className="badge err";b2.textContent="آفلاین";
+    document.getElementById("price").innerHTML="—<small>USDT</small>";
+    document.getElementById("verdict").innerHTML='<div class="verdict flat"><div class="vdirection">داده در دسترس نیست</div><div class="why">هیچ سیگنالی ساخته نمی‌شود.</div></div>';
+    return;}
+  if(!st)return;
+  b1.className="badge live";b1.textContent=STATE.source||"live";
+  b2.className="badge live";b2.textContent=STATE.source||"live";
+
+  document.getElementById("subline").textContent="۱h تصمیم · ۴h رژیم · "+ (STATE.res?STATE.res.mode:"1h");
+  document.getElementById("price").innerHTML=money(st.price)+"<small>USDT</small>";
+  document.getElementById("barInfo").textContent="کندل ۱h بسته: "+timeFa(st.lastBarTs-3600000);
+  var rc=document.getElementById("regimeChip");
+  rc.className="chip "+(st.regime==="above"?"up":st.regime==="below"?"down":"");
+  rc.textContent="رژیم ۴h: "+(st.regime==="above"?"بالای EMA50":st.regime==="below"?"زیر EMA50":"نامشخص");
+  document.getElementById("boxInfo").textContent = st.donHi? ("box "+money(st.donLo)+" – "+money(st.donHi)) : "—";
+  document.getElementById("kAtr").textContent = st.atr?money(st.atr,2)+" ("+st.atrPct.toFixed(2)+"%)":"—";
+  document.getElementById("kStop").textContent = st.stopPct!=null?st.stopPct.toFixed(2)+"%":"—";
+  document.getElementById("kCost").textContent = st.costOk?"قبول":"رد (ATR کم)";
+
+  var v=document.getElementById("verdict"), p=st.position;
+  if(p){
+    var long=p.dir==="LONG";
+    v.innerHTML='<div class="verdict pos '+(long?"long":"short")+'">'+
+      '<div class="row"><div><div class="sub">سیگنال فعال — تریگر ساختاری</div>'+
+      '<div class="vdirection">'+(long?"خرید (LONG)":"فروش (SHORT)")+'</div></div>'+
+      '<div style="text-align:left"><div class="sub">ورود</div><div style="font-size:18px;font-weight:800">'+money(p.entry)+'</div></div></div>'+
+      '<div class="grid3">'+
+      '<div class="kpi"><div class="k">حد ضرر / تریل</div><div class="v">'+money(p.stop)+'</div></div>'+
+      '<div class="kpi"><div class="k">ATR ۱h</div><div class="v">'+money(p.atr,2)+'</div></div>'+
+      '<div class="kpi"><div class="k">ساعت از ورود</div><div class="v">'+fa(p.bars)+'</div></div>'+
+      '</div>'+
+      '<div class="why">ورود: '+dateFa(p.entryTs)+' · رژیم هنگام ورود: '+(p.regime==="above"?"بالای EMA50":"زیر EMA50")+
+      ' · استاپ اولیه '+money(p.initStop)+' · تریل ۳×ATR (به‌روزرسانی با هر کندل ۱h)</div></div>';
+  }else{
+    var last=st.lastClosed;
+    v.innerHTML='<div class="verdict flat"><div class="sub">بدون پوزیشن</div>'+
+      '<div class="vdirection">سیگنالی فعال نیست</div>'+
+      '<div class="why">تریگر بعدی: بسته‌شدن کندل ۱ ساعته بالای <b style="color:#5ee79a">'+
+      money(st.donHi)+'</b> (خرید) یا زیر <b style="color:#ff8b80">'+money(st.donLo)+'</b> (فروش) در جهت رژیم ۴h.'+
+      (last?(' آخرین معامله: '+last.dir+' با خروج '+last.reason+' و R '+(last.R_net>=0?"+":"")+last.R_net.toFixed(2)+'.'):'')+
+      '</div></div>';
+  }
+
+  document.getElementById("agents").innerHTML=(st.overlay||[]).map(function(a){
+    return '<div class="agent"><div class="dot '+a.stance+'"></div><div style="flex:1">'+
+      '<div class="aname">'+a.name+' <span>'+(a.stance==="bullish"?"صعودی":a.stance==="bearish"?"نزولی":"خنثی")+
+      '</span><span class="pill">'+fa(Math.round(a.conf*100))+'٪</span></div>'+
+      '<div class="ar">'+a.note+'</div></div></div>';}).join("");
+
+  if(window.AndroidBridge&&AndroidBridge.onResult){
+    try{AndroidBridge.onResult(JSON.stringify({
+      ok:true, price:st.price, regime:st.regime, atr:st.atr, atrPct:st.atrPct,
+      direction: p?p.dir:"NONE", entry:p?p.entry:null, stop:p?p.stop:null, trail:p?p.trail:null,
+      bars:p?p.bars:null, openedAt:p?p.entryTs:null,
+      lastClosed: st.lastClosed||null, source:STATE.source
+    }));}catch(e){}
+  }
+}
+
+/* ---------------- charts ---------------- */
+function setTab(t){
+  STATE.tab=t;
+  document.getElementById("tab1h").className="tab"+(t==="1h"?" on":"");
+  document.getElementById("tab1m").className="tab"+(t==="1m"?" on":"");
+  document.getElementById("tabJ").className="tab"+(t==="journal"?" on":"");
+  var isJ = t==="journal";
+  document.getElementById("chart").style.display = isJ ? "none" : "block";
+  document.getElementById("journalCard").style.display = isJ ? "block" : "none";
+  if (isJ) renderJournal(); else drawChart();
+}
+
+/* ---------------- journal ---------------- */
+function initJournal(){
+  if (JOURNAL) return JOURNAL;
+  var store = null;
+  if (window.AndroidJournal && AndroidJournal.load) {
+    store = { load:function(){return AndroidJournal.load();}, save:function(s){AndroidJournal.save(s);} };
+  }
+  JOURNAL = DeskJournal.create({ storage: store, appVersion: (window.AndroidBridge&&AndroidBridge.appVersion)?AndroidBridge.appVersion():"2.1" });
+  return JOURNAL;
+}
+
+function fmtR(x){ if(x===""||x==null) return "—"; var v=Number(x); return (v>=0?"+":"")+v.toFixed(2); }
+
+function renderJournal(){
+  var j = initJournal();
+  var s = j.summary();
+  document.getElementById("jClosed").textContent = fa(s.closed);
+  document.getElementById("jWin").textContent = s.closed ? fa(s.winRate.toFixed(1))+"٪" : "—";
+  document.getElementById("jR").textContent = s.closed ? fmtR(s.totalR) : "—";
+  document.getElementById("jAvg").textContent = s.closed ? fmtR(s.avgR) : "—";
+  document.getElementById("jMeta").textContent = s.open? ("۱ پوزیشن باز · "+fa(s.rows)+" ردیف") : (fa(s.rows)+" ردیف");
+  document.getElementById("jCompare").innerHTML =
+    'بک‌تست مرجع (۳۰ روز): <b>۱۸ معامله</b> · برد <b>۳۳٫۳٪</b> · <b>+۱٫۶۴R</b><br>'+
+    'ژورنال زنده: <b>'+fa(s.closed)+'</b> معامله · برد <b>'+(s.closed?fa(s.winRate.toFixed(1))+'٪':'—')+'</b> · '+
+    '<b class="'+(s.totalR>=0?'pos':'neg')+'">'+fmtR(s.totalR)+'R</b><br>'+
+    'اختلاف: '+(s.delta.trades>=0?'+':'')+fa(s.delta.trades)+' معامله · '+
+    (s.delta.winRate>=0?'+':'')+fa(s.delta.winRate.toFixed(1))+' واحد درصد برد · '+
+    fmtR(s.delta.totalR)+'R — با نمونهٔ کوچک این اختلاف معنایی ندارد.';
+
+  var list = document.getElementById("jList");
+  var rows = j.rows(), gaps = j.gaps();
+  if (!rows.length && !gaps.length){
+    list.innerHTML = '<div class="sub" style="line-height:2">ژورنال خالی است و با اولین سیگنال زنده پر می‌شود. '+
+      'هیچ ردیف ساختگی اینجا نمایش داده نمی‌شود.</div>';
+    return;
+  }
+  var items = rows.map(function(r){ return {t:"trade", at:r.signal_time_utc, r:r}; })
+                 .concat(gaps.map(function(g){ return {t:"gap", at:g.from, g:g}; }));
+  items.sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); });
+
+  var html = '<div class="jrow head"><div>زمان</div><div>جهت</div><div>ورود</div><div>خروج</div><div>R</div></div>';
+  items.forEach(function(it, idx){
+    if (it.t==="gap"){
+      html += '<div class="gaprow">پوشش ازدست‌رفته: '+fa(it.g.hours)+' ساعت بدون بررسی ('+
+        it.g.from.slice(0,16).replace("T"," ")+' → '+it.g.to.slice(0,16).replace("T"," ")+')</div>';
+      return;
+    }
+    var r=it.r, isOpen=r.exit_reason==="OPEN";
+    var cls = r.direction==="LONG"?"dirL":"dirS";
+    var rv = isOpen? "—" : fmtR(r.r_net);
+    var rcls = isOpen? "" : (Number(r.r_net)>=0?"style='color:#5ee79a'":"style='color:#ff8b80'");
+    html += '<div class="jrow" onclick="toggleJRow(this, '+idx+')">'+
+      '<div class="dt">'+String(r.signal_time_utc).slice(0,16).replace("T"," ")+'</div>'+
+      '<div><span class="badge-s '+cls+'">'+(r.direction==="LONG"?"خرید":"فروش")+'</span></div>'+
+      '<div class="dt">'+money(Number(r.entry_price))+'</div>'+
+      '<div class="dt">'+(isOpen?'باز':money(Number(r.exit_price)))+'</div>'+
+      '<div class="r" '+rcls+'>'+rv+'<div style="font-size:8.5px;color:var(--dim2)">'+(isOpen?"OPEN":r.exit_reason)+'</div></div>'+
+      '</div>'+
+      '<div class="jdetail" id="jd'+idx+'" style="display:none">'+
+        'id '+r.id+' · ATR '+r.atr_at_entry+' · stop اولیه '+r.stop_initial+' · تریل نهایی '+r.trail_level_final+
+        ' · رژیم ۴h '+r.regime_4h+' · '+(r.bars_held||0)+' ساعت<br>'+
+        'agents: '+String(r.agents_overlay||"—")+'<br>'+
+        'منبع: '+r.source+' · نسخه '+r.app_version+
+        (r.exit_time_utc? ('<br>خروج: '+r.exit_time_utc+' @ '+r.exit_price+' ('+r.exit_reason+')') : '')+
+      '</div>';
+  });
+  list.innerHTML = html;
+}
+
+function toggleJRow(el, idx){
+  var d = document.getElementById("jd"+idx);
+  if (d) d.style.display = d.style.display==="none" ? "block" : "none";
+}
+
+function exportCsv(){
+  var j = initJournal();
+  var csv = j.csv();
+  try{
+    if (window.AndroidJournal && AndroidJournal.shareCsv) { AndroidJournal.shareCsv("journal.csv", csv); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(csv);
+  }catch(e){}
+}
+function copyCsv(){
+  var j = initJournal();
+  var csv = j.csv();
+  try{
+    if (window.AndroidJournal && AndroidJournal.copyText) { AndroidJournal.copyText(csv); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(csv);
+  }catch(e){}
+}
+
+function drawChart(){
+  var cv=document.getElementById("chart"); if(!cv) return;
+  var st=STATE.st, data=STATE.data; if(!st||!data) return;
+  var bars = STATE.tab==="1h" ? (data.h1||[]).slice(-72) : (data.m1||[]).slice(-180);
+  if(bars.length<3) return;
+  var dpr=window.devicePixelRatio||1;
+  var cssW=cv.clientWidth|| (cv.parentNode?cv.parentNode.clientWidth:340)||340, cssH=230;
+  cv.width=Math.round(cssW*dpr); cv.height=Math.round(cssH*dpr); cv.style.height=cssH+"px";
+  var ctx=null; try{ctx=cv.getContext("2d")}catch(e){}
+  if(!ctx){ window.__chart={bars:bars.length}; return; }
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cssW,cssH);
+
+  var padL=8,padR=54,padT=12,padB=18;
+  var W=cssW-padL-padR,H=cssH-padT-padB;
+  var min=Infinity,max=-Infinity;
+  bars.forEach(function(k){if(k.l<min)min=k.l;if(k.h>max)max=k.h});
+  var p=st.position;
+  if(p){ [p.entry,p.stop].forEach(function(x){ if(x<min)min=x; if(x>max)max=x; }); }
+  var pad=(max-min)*0.12||1; min-=pad; max+=pad;
+  function y(v){return padT+H*(max-v)/(max-min)}
+  function x(i){return padL+(W/bars.length)*(i+0.5)}
+  var bw=W/bars.length;
+
+  ctx.font="9px -apple-system,Segoe UI,Roboto,sans-serif"; ctx.textAlign="left"; ctx.textBaseline="middle";
+  for(var g=0;g<=3;g++){var pv=min+(max-min)*g/3,yy=y(pv);
+    ctx.strokeStyle="#1a2330";ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+W,yy);ctx.stroke();
+    ctx.fillStyle="#7b8798";ctx.fillText(pv.toFixed(1),padL+W+5,yy);}
+
+  bars.forEach(function(k,i){
+    var up=k.c>=k.o, cx=x(i);
+    ctx.strokeStyle=up?"#2f8f63":"#8c4540"; ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cx,y(k.h));ctx.lineTo(cx,y(k.l));ctx.stroke();
+    var yo=y(k.o),yc=y(k.c),top=Math.min(yo,yc),hgt=Math.max(1,Math.abs(yc-yo));
+    ctx.fillStyle=up?"#3ddc84":"#ff6b60";
+    ctx.fillRect(cx-Math.max(1,bw*0.32),top,Math.max(1.4,bw*0.64),hgt);
+  });
+
+  // active trade lines: entry / stop(trail)
+  STATE.hits=[];
+  if(p){
+    [[p.entry,"#7fb7ff","ورود"],[p.stop,"#ff8b96","تریل/استاپ"]].forEach(function(L){
+      var yy=y(L[0]);
+      ctx.strokeStyle=L[1];ctx.setLineDash([4,4]);ctx.lineWidth=1.2;
+      ctx.beginPath();ctx.moveTo(padL,yy);ctx.lineTo(padL+W,yy);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=L[1];ctx.fillText(L[2],padL+2,yy-6);
+    });
+  }
+
+  // markers from the replay (entries/exits) falling inside the window
+  var res=STATE.res, firstT=bars[0].t, span=STATE.tab==="1h"?3600000:60000;
+  function idxOf(ts){return Math.round((ts-firstT)/span)}
+  (res?res.trades:[]).forEach(function(t){
+    var i=idxOf(t.entryTs);
+    if(i>=0&&i<bars.length){
+      var long=t.dir==="LONG", cx=x(i);
+      ctx.beginPath();
+      if(long){ctx.moveTo(cx,y(bars[i].h)-6);ctx.lineTo(cx-4.5,y(bars[i].h)+2);ctx.lineTo(cx+4.5,y(bars[i].h)+2)}
+      else{ctx.moveTo(cx,y(bars[i].l)+6);ctx.lineTo(cx-4.5,y(bars[i].l)-2);ctx.lineTo(cx+4.5,y(bars[i].l)-2)}
+      ctx.closePath();ctx.fillStyle=long?"#3ddc84":"#ff6b60";ctx.fill();
+      STATE.hits.push({x:cx,y:long?y(bars[i].h)-6:y(bars[i].l)+6,kind:"entry",t:t});
+    }
+    if(t.exitTs&&!t.open){
+      var j=idxOf(t.exitTs);
+      if(j>=0&&j<bars.length){
+        ctx.beginPath();ctx.arc(x(j),y(t.exitPrice),4,0,Math.PI*2);
+        ctx.strokeStyle="#f0cf82";ctx.lineWidth=1.5;ctx.stroke();
+        STATE.hits.push({x:x(j),y:y(t.exitPrice),kind:"exit",t:t});
+      }
+    }
+  });
+
+  ctx.textAlign="center";ctx.fillStyle="#5f6d80";
+  var step=STATE.tab==="1h"?24:45;
+  for(var i=0;i<bars.length;i+=step){
+    var d=new Date(bars[i].t);
+    var lbl=STATE.tab==="1h"? (("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2))
+                            : (("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2));
+    ctx.fillText(lbl,x(i),cssH-6);
+  }
+  window.__chart={bars:bars.length,tab:STATE.tab,hits:STATE.hits.length,
+    lines:!!p, markers:(res?res.trades.length:0)};
+}
+
+function bindChart(){
+  var cv=document.getElementById("chart");
+  cv.addEventListener("click",function(ev){
+    var r=cv.getBoundingClientRect(), px=ev.clientX-r.left, best=null, bd=1e9;
+    STATE.hits.forEach(function(h){var d=Math.abs(h.x-px);if(d<bd){bd=d;best=h}});
+    var tip=document.getElementById("tip");
+    if(!best||bd>18){tip.style.display="none";return;}
+    var t=best.t;
+    tip.innerHTML='<div><b>'+dateFa(t.entryTs)+'</b></div><div>'+(t.dir==="LONG"?"خرید":"فروش")+
+      ' · ورود '+money(t.entry)+'</div><div>استاپ '+money(t.initStop)+'</div>'+
+      (t.open?'<div>باز · تریل '+money(t.trail)+'</div>':
+       '<div>خروج '+money(t.exitPrice)+' ('+t.reason+')</div><div>R '+(t.R_net>=0?"+":"")+t.R_net.toFixed(2)+'</div>');
+    tip.style.display="block";
+    tip.style.left=Math.min(Math.max(4,best.x-70),(cv.clientWidth||320)-160)+"px";
+    tip.style.top=Math.max(4,best.y-80)+"px";
+  });
+}
+
+/* ---------------- runner ---------------- */
+function analyzeNow(){
+  var btn=document.getElementById("runBtn");
+  if(btn){btn.disabled=true;btn.textContent="در حال تحلیل…";}
+  return DeskFeed.fetchHTF().then(function(d){
+    STATE.data=d; STATE.attempts=d.attempts; STATE.source=d.sourceName+" • "+d.resolvedSymbol;
+    STATE.st=DeskHTF.state({h1:d.h1,h4:d.h4,m1:d.m1});
+    try{ initJournal().onRun({now:Date.now(), state:STATE.st, source:STATE.source}); }catch(e){}
+    STATE.res=DeskHTF.run({h1:d.h1,h4:d.h4,m1:d.m1},{mode:"1h"});
+    STATE.error=null; STATE.lastRun=Date.now();
+    try{localStorage.setItem("lastHtf",JSON.stringify({at:STATE.lastRun,source:STATE.source,
+      price:STATE.st.price,regime:STATE.st.regime,direction:STATE.st.position?STATE.st.position.dir:"NONE"}));}catch(e){}
+    return true;
+  }).catch(function(e){
+    STATE.error=e.message||"network"; STATE.attempts=e.attempts||[]; STATE.st=null; return false;
+  }).then(function(){
+    if(btn){btn.disabled=false;btn.textContent="اجرای دستی تحلیل";}
+    render(); drawChart(); refreshSchedule();
+    if (STATE.tab==="journal") renderJournal();
+  });
+}
+function runNow(){analyzeNow()}
+
+function refreshSchedule(){
+  var el=document.getElementById("nextrun");
+  if(!(window.AndroidBridge&&AndroidBridge.getScheduleState)){
+    el.innerHTML="در مرورگر: زمان‌بندی بومی فعال نیست"; return;
+  }
+  try{
+    var s=JSON.parse(AndroidBridge.getScheduleState()||"{}");
+    var left=s.nextRunAt?Math.max(0,Math.round((s.nextRunAt-Date.now())/60000)):null;
+    el.innerHTML="اجرای بعدی: <b>"+(s.nextRunAt?dateFa(s.nextRunAt):"—")+"</b>"+
+      (left!=null?" • تا "+fa(left)+" دقیقه":"")+" • هر ۱۵ دقیقه (فقط ۱h مؤثر)";
+    document.getElementById("setNext").textContent=s.nextRunAt?dateFa(s.nextRunAt):"—";
+    document.getElementById("setLast").textContent=s.lastRunAt?dateFa(s.lastRunAt):"—";
+    document.getElementById("setNotif").textContent=s.notifPermission?"مجاز":"غیرمجاز";
+    document.getElementById("setExact").textContent=s.exactAlarm?"مجاز":"غیرمجاز (تأخیر)";
+    document.getElementById("setSrc").textContent=s.lastSource||"—";
+    document.getElementById("setVer").textContent=s.versionName||"—";
+  }catch(e){}
+}
+function openSettings(){document.getElementById("sheet").classList.add("open");refreshSchedule();}
+function closeSettings(){document.getElementById("sheet").classList.remove("open");}
+
+window.addEventListener("load",function(){
+  bindChart();
+  refreshSchedule(); setInterval(refreshSchedule,30000);
+  window.addEventListener("resize",function(){drawChart()});
+  var params=new URLSearchParams(location.search);
+  analyzeNow().then(function(){
+    if(params.get("auto")&&window.AndroidBridge&&AndroidBridge.onAnalysisDone){
+      var st=STATE.st||{};
+      AndroidBridge.onAnalysisDone(JSON.stringify({ok:!!STATE.st,
+        gatePass:!!(st.position), error:STATE.error||null}));
+    }
+  });
+});
+</script>
+</body>
+</html>

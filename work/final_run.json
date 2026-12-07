@@ -1,0 +1,177 @@
+{
+  "attempts": [
+    {
+      "source": "binance",
+      "symbol": "XAUUSDT",
+      "ok": false,
+      "why": "HTTP 451"
+    },
+    {
+      "source": "binance",
+      "symbol": "XAUUSDT",
+      "ok": false,
+      "why": "HTTP 451",
+      "ms": 118
+    },
+    {
+      "source": "binance-mirror",
+      "symbol": "XAUUSDT",
+      "ok": false,
+      "why": "HTTP 400"
+    },
+    {
+      "source": "binance-mirror",
+      "symbol": "XAUTUSDT",
+      "ok": true,
+      "ms": 884
+    }
+  ],
+  "source": "Binance (mirror)",
+  "resolvedSymbol": "XAUTUSDT",
+  "candles": {
+    "m1": 500,
+    "m5": 500,
+    "m15": 500
+  },
+  "lastCandle": "2026-12-06T18:15:00.000Z",
+  "elapsedMs": 1006,
+  "result": {
+    "ok": true,
+    "symbol": "XAUUSDT",
+    "resolvedSymbol": "XAUTUSDT",
+    "source": "Binance (mirror)",
+    "sourceUrl": "",
+    "fetchedAt": 1796581110145,
+    "lastCandleTime": 1796580900000,
+    "price": 3767.42,
+    "digits": 2,
+    "tf": {
+      "m1": {
+        "price": 3767.42,
+        "rsi": 48.2,
+        "score": -0.099,
+        "stance": "neutral",
+        "stanceFa": "خنثی",
+        "smaFast": 3768.06,
+        "smaSlow": 3766.32,
+        "atr": 0.4881,
+        "atrPct": 0.013,
+        "mom20": 0.01,
+        "volAnn": 7.8,
+        "bars": 500
+      },
+      "m5": {
+        "price": 3767.42,
+        "rsi": 71,
+        "score": 0.808,
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "smaFast": 3764.99,
+        "smaSlow": 3762.13,
+        "atr": 0.925,
+        "atrPct": 0.025,
+        "mom20": 0.122,
+        "volAnn": 5.3,
+        "bars": 500
+      },
+      "m15": {
+        "price": 3767.42,
+        "rsi": 77.9,
+        "score": 0.516,
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "smaFast": 3761.81,
+        "smaSlow": 3757.77,
+        "atr": 1.8355,
+        "atrPct": 0.049,
+        "mom20": 0.238,
+        "volAnn": 15.1,
+        "bars": 500
+      }
+    },
+    "agents": [
+      {
+        "id": "scanner",
+        "name": "اسکنر بازار",
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "conf": 0.725,
+        "rationale": "نقدینگی ۲۰ کندل: 163.1K دلار، اسپرد میانگین 0.057٪، نوسان سالانه 15.1٪ — رژیم قابل‌معامله"
+      },
+      {
+        "id": "fundamentals",
+        "name": "تحلیل بنیادی",
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "conf": 0.614,
+        "rationale": "بنیادی XAUUSDT: بدون P/E و EPS (جفت‌ارز توکن طلا) — نمای جایگزین: بیس نسبت به VWAP دویست‌کندلی +0.386٪، پایداری روند 65٪، نوسان 15.1٪؛ فاندینگ/بیس رسمی در دسترس نیست."
+      },
+      {
+        "id": "technical",
+        "name": "تحلیل تکنیکال",
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "conf": 0.714,
+        "rationale": "تکنیکال وزنی: ۱۵m 0.52 («صعودی»، RSI 78)، ۵m 0.81 (RSI 71)، ۱m -0.10 (RSI 48) — امتیاز ترکیبی 0.48."
+      },
+      {
+        "id": "bull",
+        "name": "پژوهشگر گاوی",
+        "stance": "bullish",
+        "stanceFa": "صعودی",
+        "conf": 0.69,
+        "rationale": "کیس لانگ: مومنتوم ۲۰ کندلی ۱۵m: +0.24٪؛ مومنتوم ۵m تأییدکننده: +0.12٪؛ قیمت بالای SMA۵۰ در ۱۵m (روند صعودی). تأیید نهایی: شکست سطح بالا با حجم."
+      },
+      {
+        "id": "bear",
+        "name": "پژوهشگر خرسی",
+        "stance": "neutral",
+        "stanceFa": "خنثی",
+        "conf": 0.51,
+        "rationale": "کیس شورت: RSI 78 کشیده و اشباع خرید. تأیید نهایی: شکست SMA۵۰ با حجم."
+      },
+      {
+        "id": "risk",
+        "name": "مدیر ریسک",
+        "stance": "neutral",
+        "stanceFa": "خنثی",
+        "conf": 0.527,
+        "rationale": "مناظره ریسک → محافظه‌کار -0.13، خنثی 0.37، تهاجمی 0.50؛ امتیاز رئیس 0.18. پراکندگی 0.31، نوسان 15.1٪ → ریسک کم. تا توافق تحلیلگران، خارج از بازار بمان."
+      }
+    ],
+    "riskGrade": "low",
+    "fusion": {
+      "d1": "FLAT",
+      "d5": "LONG",
+      "d15": "LONG",
+      "aligned": false,
+      "direction": "FLAT",
+      "alignmentScore": 0.5,
+      "notes": [
+        "۱۵m جهت: خرید (امتیاز 0.52)",
+        "۵m تأیید: خرید (امتیاز 0.81)",
+        "۱m تایمینگ: بدون تریگر (امتیاز -0.10)"
+      ],
+      "timingVeto": false,
+      "vetoReason": ""
+    },
+    "confidence": 33.7,
+    "confidenceParts": {
+      "strength": 0.55,
+      "agreement": 0.81,
+      "agreeAgents": 4,
+      "riskConf": 0.53,
+      "volPenalty": 0,
+      "disagreementPenalty": 0,
+      "alignmentPenalty": 20
+    },
+    "gate": 70,
+    "gatePass": false,
+    "gateReasons": [
+      "سه تایم‌فریم هم‌جهت نیستند",
+      "اطمینان ترکیبی 33.7٪ کمتر از آستانه 70٪ است"
+    ],
+    "plan": null,
+    "degradedFundamentals": true
+  }
+}

@@ -1,0 +1,11 @@
+trade #3 SHORT entry=4120.84 atr=7.7400 bars=14
+  SL0 = 4120.84 + 3.0*7.7400 = 4144.06 (csv 4144.06) OK
+  partial = 4120.84 - 2.0*7.7400 = 4105.36 (csv 4105.36) OK
+  partial hit, trail floored at entry; best extreme 4095.84 -> trail 4107.45 = best + 1.5*ATR  (csv exit 4107.45)
+  exit bar 13243 (PARTIAL+TRAIL) @ 4107.45 — csv 2026-10-14 12:50:00+00:00 4107.45 OK
+  R gross +0.622 · cost 0.213 · R net +0.409
+trade #1 SHORT entry=4115.22 atr=7.4500 bars=60
+  SL0 = 4115.22 + 3.0*7.4500 = 4137.57 (csv 4137.57) OK
+  partial = 4115.22 - 2.0*7.4500 = 4100.32 (csv —) OK
+  exit bar 4819 (TIMEOUT) @ 4120.25 — csv 2026-10-08 16:26:00+00:00 4120.25 OK
+  R gross -0.225 · cost 0.221 · R net -0.446

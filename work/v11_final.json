@@ -1,0 +1,69 @@
+{
+  "primarySymbol": "XAUTUSDT",
+  "attempts": [
+    {
+      "source": "binance",
+      "symbol": "XAUTUSDT",
+      "ok": false,
+      "why": "HTTP 451",
+      "ms": 87
+    },
+    {
+      "source": "binance-mirror",
+      "symbol": "XAUTUSDT",
+      "ok": true,
+      "ms": 513
+    }
+  ],
+  "source": "Binance (mirror)",
+  "resolvedSymbol": "XAUTUSDT",
+  "aliasUsed": false,
+  "candles": {
+    "m1": 1000,
+    "m5": 500,
+    "m15": 500
+  },
+  "price": 3765.49,
+  "confidence": 63,
+  "direction": "FLAT",
+  "gatePass": false,
+  "fetchAndAnalyzeMs": 605,
+  "replay": {
+    "method": "aggregated-1m",
+    "scanned": 180,
+    "markers": 27,
+    "ms": 41,
+    "sample": [
+      {
+        "t": 1796578980000,
+        "dir": "LONG",
+        "confidence": 76.7,
+        "entry": 3764.19,
+        "stopLoss": 3761.83,
+        "takeProfit": 3768.91,
+        "atr": 1.57,
+        "price": 3764.19
+      },
+      {
+        "t": 1796579040000,
+        "dir": "LONG",
+        "confidence": 76.7,
+        "entry": 3764.19,
+        "stopLoss": 3761.83,
+        "takeProfit": 3768.91,
+        "atr": 1.57,
+        "price": 3764.19
+      },
+      {
+        "t": 1796579160000,
+        "dir": "LONG",
+        "confidence": 76.9,
+        "entry": 3764.32,
+        "stopLoss": 3762.01,
+        "takeProfit": 3768.95,
+        "atr": 1.54,
+        "price": 3764.32
+      }
+    ]
+  }
+}
